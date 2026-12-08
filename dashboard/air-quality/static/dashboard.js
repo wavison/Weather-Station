@@ -1,9 +1,5 @@
-"use strict";
+import { sensors } from "/sensors.js";
 
-const sensors = [
-  ["MQ-2", "#79f8c6"], ["MQ-3", "#9ad8ff"], ["MQ-4", "#c7acff"], ["MQ-5", "#ffd07c"],
-  ["MQ-6", "#79f8c6"], ["MQ-7", "#9ad8ff"], ["MQ-8", "#c7acff"], ["MQST", "#ffd07c"],
-];
 const byId = (id) => document.getElementById(id);
 const clock = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", hour12: false });
 const dateTime = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "medium" });
@@ -16,7 +12,7 @@ let requestId = 0;
 let pending = false;
 let unavailable = false;
 
-const buttons = sensors.map(([name, color], index) => {
+const buttons = sensors.map(({ name, model, color }, index) => {
   const button = document.createElement("button");
   button.className = "channel";
   button.type = "button";
@@ -24,7 +20,7 @@ const buttons = sensors.map(([name, color], index) => {
 
   const pin = document.createElement("span");
   pin.className = "pin";
-  pin.textContent = "A" + index + " / S" + index;
+  pin.textContent = "A" + index + " / S" + index + " · " + model;
   const sensor = document.createElement("span");
   sensor.className = "name";
   sensor.textContent = name;
@@ -212,9 +208,9 @@ function render() {
     meter.value = reading ?? 0;
   });
 
-  const [name, color] = sensors[selected];
-  byId("history-pin").textContent = "A" + selected + " / S" + selected;
-  byId("history-title").textContent = name + " HISTORY";
+  const { name, model, color } = sensors[selected];
+  byId("history-pin").textContent = "A" + selected + " / S" + selected + " · " + model;
+  byId("history-title").textContent = name.toUpperCase() + " HISTORY";
   const history = loadedPeriod === period ? data.history : [];
   const series = history.map((reading) => ({
     time: Date.parse(reading.collected_at), value: reading["s" + selected],

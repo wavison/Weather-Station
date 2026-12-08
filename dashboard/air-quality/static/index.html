@@ -6,12 +6,16 @@
   <meta name="theme-color" content="#101022">
   <title>Air Quality | Weather Station</title>
   <link rel="stylesheet" href="/dashboard.css">
-  <script defer src="/dashboard.js"></script>
+  <script type="module" src="/dashboard.js"></script>
 </head>
 <body>
   <main class="shell">
     <header class="masthead">
       <div class="station"><span class="station-icon" aria-hidden="true"></span> WEATHER STATION</div>
+      <nav class="page-nav" aria-label="Weather Station">
+        <a href="/" aria-current="page">Dashboard</a>
+        <a href="/sensors">Sensor Guide</a>
+      </nav>
       <div id="connection" class="connection" role="status">CONNECTING</div>
     </header>
 
@@ -35,7 +39,7 @@
       <header class="history-header">
         <div>
           <div id="history-pin" class="history-pin">A0 / S0</div>
-          <h2 id="history-title">MQ-2 HISTORY</h2>
+          <h2 id="history-title">FLAMMABLE GAS / SMOKE HISTORY</h2>
         </div>
         <div id="periods" class="periods" role="group" aria-label="History period">
           <button type="button" data-window="1h" aria-pressed="false">1H</button>

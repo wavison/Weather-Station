@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101022">
+  <title>Sensor Guide | Weather Station</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="module" src="/guide.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="station"><span class="station-icon" aria-hidden="true"></span> WEATHER STATION</div>
+      <nav class="page-nav" aria-label="Weather Station">
+        <a href="/">Dashboard</a>
+        <a href="/sensors" aria-current="page">Sensor Guide</a>
+      </nav>
+    </header>
+
+    <section class="guide-intro" aria-labelledby="title">
+      <h1 id="title">SENSOR<br>GUIDE<span>.</span></h1>
+      <p>The dashboard shows the Nano’s 10-bit analogue input, from <strong>0 to 1023 ADC counts</strong>. Zero is the bottom of the electrical scale and 1023 is the top. A count of 500 is roughly half of the input scale. Gas concentration requires calibration against the exact sensor and circuit.</p>
+      <div class="guide-scale" aria-hidden="true"><span>0</span><span>512</span><span>1023</span></div>
+    </section>
+
+    <section aria-labelledby="channels-title">
+      <div class="section-heading">
+        <h2 id="channels-title">SENSOR REFERENCE RANGES</h2>
+        <span>DATASHEET VALUES</span>
+      </div>
+      <p class="guide-note">The ranges below describe gas concentrations under datasheet test conditions. ppm means parts per million. Compare each raw trace with its own stable baseline. Heater warm-up, temperature, humidity and other gases can all shift the reading.</p>
+      <div id="guide-channels" class="guide-channels"></div>
+      <noscript><p>Enable JavaScript to see the sensor reference ranges.</p></noscript>
+    </section>
+
+    <footer class="footer">
+      <span>Earlier A2 and A3 records may be reversed from before the wiring correction.</span>
+      <span>Raw sensor counts · Uncalibrated</span>
+    </footer>
+  </main>
+</body>
+</html>

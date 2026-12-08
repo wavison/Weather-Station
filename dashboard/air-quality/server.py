@@ -12,8 +12,11 @@ from urllib.parse import parse_qs, urlsplit
 STATIC = Path(__file__).with_name("static")
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
+    "/sensors": ("sensors.html", "text/html; charset=utf-8"),
     "/dashboard.css": ("dashboard.css", "text/css; charset=utf-8"),
     "/dashboard.js": ("dashboard.js", "text/javascript; charset=utf-8"),
+    "/guide.js": ("guide.js", "text/javascript; charset=utf-8"),
+    "/sensors.js": ("sensors.js", "text/javascript; charset=utf-8"),
     "/press-start-2p.ttf": ("press-start-2p.ttf", "font/ttf"),
 }
 HISTORY_HOURS = {"1h": 1, "6h": 6, "24h": 24}
